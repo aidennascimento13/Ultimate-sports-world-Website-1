@@ -1,0 +1,39 @@
+// Champions Park - simple interactions
+const btn = document.querySelector('.navToggle');
+const nav = document.querySelector('#siteNav');
+
+function closeNav(){
+  if(!nav) return;
+  nav.classList.remove('open');
+  btn?.setAttribute('aria-expanded', 'false');
+}
+
+btn?.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(isOpen));
+});
+
+// Close menu when clicking a link (mobile)
+nav?.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => closeNav());
+});
+
+// Smooth scroll (fallback for older browsers)
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const id = link.getAttribute('href');
+    if(!id || id === '#') return;
+    const el = document.querySelector(id);
+    if(!el) return;
+    e.preventDefault();
+    closeNav();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.pushState(null, '', id);
+  });
+});
+
+// Tiny “price pop” on hover
+document.querySelectorAll('[data-price]').forEach(p => {
+  p.addEventListener('mouseenter', () => p.style.transform = 'translateY(-2px)');
+  p.addEventListener('mouseleave', () => p.style.transform = 'translateY(0)');
+});
